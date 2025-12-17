@@ -1,21 +1,53 @@
 modules:
   jira:issuePanel:
-    - key: sprint-guardian-pit-crew-hello-world-issue-panel
+    - key: sprint-guardian-pit-crew-issue-panel
       resource: main
       resolver:
         function: resolver
       render: native
-      title: sprint-guardian-pit-crew
+      title: Sprint Guardian Pit Crew
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  rovo:agent:
+    - key: sprint-guardian-agent
+      name: Sprint Guardian Coach
+      description: >
+        AI coach that analyzes Jira issues for sprint risk
+        and suggests corrective actions.
+      prompt: |
+        You are an agile sprint coach.
+        Analyze Jira issue data and identify delivery risks.
+        Respond concisely with:
+        - Risk summary
+        - Two corrective actions
+
+  action:
+    - key: post-sprint-risk-comment
+      name: Post sprint risk coaching comment
+      description: Posts sprint risk insights as a Jira comment.
+      actionVerb: CREATE
+      function: postRiskComment
+
+
   function:
     - key: resolver
       handler: index.handler
+
+    - key: postRiskComment
+      handler: index.postRiskComment
+
 resources:
   - key: main
     path: src/frontend/index.jsx
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+
 app:
+  id: ari:cloud:ecosystem::app/df4fb185-1b07-4f56-9c6d-f754fad08c76
   runtime:
     name: nodejs24.x
     memoryMB: 256
     architecture: arm64
-  id: ari:cloud:ecosystem::app/6fc7d81b-dd23-4856-82b7-b5c716c18e5e
