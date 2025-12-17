@@ -2,10 +2,17 @@ import Resolver from '@forge/resolver';
 
 const resolver = new Resolver();
 
-// Existing resolver (kept)
 resolver.define('getText', (req) => {
-  console.log(req);
   return 'Hello, world!';
+});
+
+// 🔹 Action handler stub (required by manifest)
+resolver.define('postRiskComment', async (req) => {
+  console.log('postRiskComment called', req);
+
+  return {
+    success: true
+  };
 });
 
 export const handler = resolver.getDefinitions();
